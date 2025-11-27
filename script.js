@@ -73,7 +73,7 @@ function transformButtonToQuantity(btn, product) {
     "add-btn w-[11rem] absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-1/2 bg-orange-700 text-white px-4 py-1.5 rounded-3xl shadow-md flex justify-between items-center leading-none";
 
   btn.innerHTML = `
-    <img src="product-list/assets/images/icon-decrement-quantity.svg" aria-label="Decrease quantity
+    <img src="product-list/assets/images/icon-decrement-quantity.svg" aria-label="Decrease quantity"
       class="decrease-btn border border-white rounded-full px-1.5 py-1.5 hover:bg-orange-600 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded" />
 
     <span class="quantity">${product.quantity}</span>
