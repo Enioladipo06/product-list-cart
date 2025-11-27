@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Cart & Product List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-200 min-h-screen p-4 sm:p-6 xl:p-10 
+               flex flex-col xl:flex-row xl:items-start">
+
+    <!-- Mobile Title -->
+    <h1 class="text-2xl font-bold mb-6 xl:hidden">Desserts</h1>
+
+    <!-- PRODUCT SECTION -->
+    <main class="flex-1 ">
+
+      <!-- Desktop Title -->
+      <h1 class="text-3xl font-bold mb-8 hidden xl:block">Desserts</h1>
+
+      <div
+        class="product-list 
+               grid grid-cols-1 
+               sm:grid-cols-3 
+               lg:grid-cols-3 
+               gap-6 sm:gap-8 
+               w-full max-w-6xl
+               justify-center
+               mb-20
+               "
+      ></div>
+    </main>
+
+    <!-- CART SECTION -->
+    <aside
+      class="cart bg-white p-6 sm:p-8 w-full md:max-w-2xl mt-8 md:mt-10
+             xl:w-80 xl:fixed xl:right-12 xl:top-14
+             shadow-lg rounded-2xl"
+    >
+      <h2 class="text-lg font-semibold mb-4">
+        Your Cart (<span id="cart-count">0</span>)
+      </h2>
+
+      <div id="empty-cart" class="text-center">
+        <img
+          src="product-list/assets/images/illustration-empty-cart.svg"
+          alt="Empty cart"
+          class="w-40 mx-auto mb-3"
+        />
+        <p class="text-gray-500 text-sm">Your added items will appear here</p>
+      </div>
+
+      <div id="cart-items" class="space-y-4 hidden"></div>
+
+      <div
+        id="cart-total"
+        class="mt-4 font-semibold text-right hidden text-lg"
+      >
+        Order Total: $0.00
+      </div>
+
+      <button
+        id="confirm-btn"
+        tabindex="0"
+        class="w-full bg-orange-500 text-white py-3 rounded-3xl mt-4
+               hover:bg-orange-600 transition hidden
+               focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4"
+      >
+        Confirm Order
+      </button>
+    </aside>
+
+    <!-- ORDER CONFIRMATION MODAL -->
+    <div
+      id="order-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-title"
+      aria-describedby="order-summary"
+      class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+    >
+      <div class="bg-white p-8 rounded-2xl w-[90%] sm:w-[420px] text-center" tabindex="-1">
+
+        <img
+          src="product-list/assets/images/icon-order-confirmed.svg"
+          alt="Order confirmed"
+          class="mx-auto mb-4 w-16"
+        />
+
+        <h2 id="order-title" class="text-xl font-bold mb-2">Order Confirmed</h2>
+        <p class="text-gray-500 mb-4 text-sm sm:text-base">
+          We hope you enjoy your food!
+        </p>
+
+        <div id="order-summary" class="text-left mb-4 text-sm sm:text-base"></div>
+
+        <button
+          id="new-order"
+          tabindex="0"
+          class="w-full bg-orange-500 text-white py-3 rounded-3xl
+                 hover:bg-orange-600 transition
+                 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4"
+        >
+          Start New Order
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
